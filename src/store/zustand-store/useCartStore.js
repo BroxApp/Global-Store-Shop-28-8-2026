@@ -1,4 +1,4 @@
-import {create} from "Zustand";
+import {create} from "zustand";
 
 //ایجاد هوک سبد خرید
 const useCartStore = create((set)=>({
