@@ -6,15 +6,17 @@ import {hideNotification} from "../store/redux-store/notificationSlice";
 export default function NotificationToast(){
     const dispatch = useDispatch();
 
-    const {message, type, visible}=useSelector(
+    const {message, visible}=useSelector(
         (state)=>state.notification
     );
+
     useEffect(()=>{
       if(!visible) return;
       
       const timer = setTimeout(()=>{
         dispatch(hideNotification());
       },3000);
+
       return ()=> clearTimeout(timer);
     }, [visible, dispatch]);
 

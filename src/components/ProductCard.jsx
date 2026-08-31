@@ -12,7 +12,6 @@ function ProductCard ({product}){
     
 
     const handleAddToCart = () => {
-        
         addToCart(product);
 
         dispatch(
@@ -40,8 +39,8 @@ function ProductCard ({product}){
             <h2 className="text-lg font-semibold mt-3">{product.name}</h2>
             <p className="mt-2">{product.price.toLocaleString()}$</p>
             <div className="flex gap-2 mt-4">
-                <button onClick={()=>addToCart(product)} className ="flex-1 bg-blue-500 text-white px-4 py-2 rounded"> Add To Cart</button>
-                <button onClick={()=>toggleFavorite(product)}className="px-4 py-2 border rounded">❤️</button>
+                <button onClick={handleAddToCart} className ="flex-1 bg-blue-500 text-white px-4 py-2 rounded"> Add To Cart</button>
+                <button onClick={handleToggleFavorite}className="px-4 py-2 border rounded">❤️</button>
             </div>
         </article>
     )
